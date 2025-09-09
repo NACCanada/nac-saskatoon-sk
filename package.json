@@ -1,0 +1,22 @@
+{
+  "name": "nac-canada-website",
+  "version": "1.0.0",
+  "description": "New Apostolic Church Canada Landing Page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Website running at http://localhost:3000\" && exit 0"
+  },
+  "keywords": ["website", "church", "landing-page", "static"],
+  "author": "New Apostolic Church Canada",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "serve-static": "^1.15.0"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

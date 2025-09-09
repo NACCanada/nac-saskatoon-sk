@@ -60,25 +60,8 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(item);
     });
     
-    // Observe about section for animation
-    const aboutText = document.querySelector('.about-text');
-    const aboutImage = document.querySelector('.about-image');
     
-    if (aboutText) {
-        aboutText.style.opacity = '0';
-        aboutText.style.transform = 'translateX(-30px)';
-        aboutText.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-        observer.observe(aboutText);
-    }
-    
-    if (aboutImage) {
-        aboutImage.style.opacity = '0';
-        aboutImage.style.transform = 'translateX(30px)';
-        aboutImage.style.transition = 'opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s';
-        observer.observe(aboutImage);
-    }
-    
-    // Mobile menu toggle (if needed for future enhancement)
+    // Mobile menu toggle
     const createMobileMenu = () => {
         const nav = document.querySelector('nav');
         const navUl = nav.querySelector('ul');
@@ -93,12 +76,14 @@ document.addEventListener('DOMContentLoaded', function() {
         menuButton.style.color = '#fff';
         menuButton.style.fontSize = '1.5rem';
         menuButton.style.cursor = 'pointer';
+        menuButton.style.padding = '0.5rem';
         
         // Insert button before nav ul
         nav.insertBefore(menuButton, navUl);
         
         // Toggle mobile menu
-        menuButton.addEventListener('click', () => {
+        menuButton.addEventListener('click', (e) => {
+            e.preventDefault();
             navUl.classList.toggle('mobile-open');
         });
         
@@ -106,10 +91,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const checkScreenSize = () => {
             if (window.innerWidth <= 768) {
                 menuButton.style.display = 'block';
-                navUl.style.display = navUl.classList.contains('mobile-open') ? 'flex' : 'none';
             } else {
                 menuButton.style.display = 'none';
-                navUl.style.display = 'flex';
                 navUl.classList.remove('mobile-open');
             }
         };
@@ -122,27 +105,3 @@ document.addEventListener('DOMContentLoaded', function() {
     createMobileMenu();
 });
 
-// Add CSS for mobile menu via JavaScript
-const mobileMenuStyles = `
-    @media (max-width: 768px) {
-        nav ul.mobile-open {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: rgba(30, 60, 114, 0.98);
-            flex-direction: column;
-            padding: 1rem 0;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-        
-        nav ul.mobile-open li {
-            margin: 0.5rem 0;
-        }
-    }
-`;
-
-// Inject mobile menu styles
-const style = document.createElement('style');
-style.textContent = mobileMenuStyles;
-document.head.appendChild(style);
